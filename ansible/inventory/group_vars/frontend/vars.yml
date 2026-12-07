@@ -1,0 +1,7 @@
+---
+web_package: nginx
+web_service: nginx
+web_root: /var/www/html
+web_port: 80
+
+backend_api_url: "http://BACKEND_PRIVATE_IP:5000/api"

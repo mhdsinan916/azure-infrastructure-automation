@@ -1,0 +1,12 @@
+---
+backend_package:
+  - python3
+  - python3-pip
+  - python3-venv
+  - unzip
+
+backend_service: backend
+backend_port: 5000
+
+database_port: 3306
+database_name: appdb

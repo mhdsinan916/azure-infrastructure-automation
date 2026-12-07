@@ -1,0 +1,9 @@
+---
+company_name: "ABC Tech"
+
+backend_directory: /opt/backend/student-three-tier-backend
+backend_port: 5000
+
+database_host: "myproject-mysql-server-2026.mysql.database.azure.com"
+database_port: 3306
+database_name: "appdb"

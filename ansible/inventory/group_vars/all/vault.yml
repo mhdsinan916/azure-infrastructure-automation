@@ -1,0 +1,3 @@
+---
+db_user: "mysqladmin"
+db_password: "mysqlstrongpassword"

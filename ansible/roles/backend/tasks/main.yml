@@ -1,0 +1,61 @@
+
+---
+- name: Create backend directory
+  ansible.builtin.file:
+    path: /opt/backend
+    state: directory
+    mode: '0755'
+
+- name: Upload backend ZIP
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app/backend/backend-app.zip"
+    dest: /tmp/backend-app.zip
+    mode: '0644'
+
+- name: Extract backend application
+  ansible.builtin.unarchive:
+    src: /tmp/backend-app.zip
+    dest: /opt/backend/
+    remote_src: true
+
+- name: Create Python virtual environment
+  ansible.builtin.command:
+    cmd: python3 -m venv /opt/backend/venv
+    creates: /opt/backend/venv/bin/python
+
+- name: Install backend requirements
+  ansible.builtin.pip:
+    requirements: /opt/backend/student-three-tier-backend/requirements.txt
+    virtualenv: /opt/backend/venv
+
+- name: Set backend ownership
+  ansible.builtin.file:
+    path: /opt/backend
+    owner: www-data
+    group: www-data
+    recurse: true
+
+- name: Configure backend environment
+  ansible.builtin.template:
+    src: backend.env.j2
+    dest: /etc/backend.env
+    owner: root
+    group: root
+    mode: '0600'
+  notify: Restart backend
+
+- name: Configure backend systemd service
+  ansible.builtin.template:
+    src: backend.service.j2
+    dest: /etc/systemd/system/backend.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart backend
+
+- name: Enable and start backend
+  ansible.builtin.systemd:
+    name: backend
+    enabled: true
+    state: started
+    daemon_reload: true

@@ -1,0 +1,40 @@
+
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Create frontend source directory
+  ansible.builtin.file:
+    path: /opt/frontend-src
+    state: directory
+    mode: '0755'
+
+- name: Upload frontend ZIP
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app/frontend/Front-end-app.zip"
+    dest: /tmp/frontend.zip
+    mode: '0644'
+
+- name: Extract frontend ZIP
+  ansible.builtin.unarchive:
+    src: /tmp/frontend.zip
+    dest: /opt/frontend-src/
+    remote_src: yes
+
+- name: Copy website files to Nginx
+  ansible.builtin.copy:
+    src: /opt/frontend-src/student-three-tier-app/frontend/
+    dest: /var/www/html/
+    remote_src: yes
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Start and enable Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes

@@ -1,0 +1,14 @@
+---
+- name: Configure frontend server
+  hosts: frontend
+  become: yes
+  roles:
+    - common
+    - frontend
+
+- name: Configure backend server
+  hosts: backend
+  become: yes
+  roles:
+    - common
+    - backend
